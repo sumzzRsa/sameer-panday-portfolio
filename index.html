@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sameer Panday - Corporate English Training Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --text-light: #7f8c8d;
+            --background-light: #ecf0f1;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--primary-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(44, 62, 80, 0.95);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.1)" points="0,1000 1000,800 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: var(--accent-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: 2px solid transparent;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--background-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .service-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Work Samples Section */
+        .work-samples {
+            background: var(--white);
+        }
+
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .sample-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .sample-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .sample-header {
+            padding: 25px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+        }
+
+        .sample-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .sample-type {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .sample-content {
+            padding: 25px;
+        }
+
+        .sample-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .sample-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .sample-features li {
+            padding: 6px 0;
+            position: relative;
+            padding-left: 20px;
+            color: var(--primary-color);
+        }
+
+        .sample-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .view-sample-btn {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .view-sample-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideInDown 0.3s ease;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            color: var(--text-light);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--accent-color);
+        }
+
+        .modal h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--background-light);
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .modal-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Additional Samples Section */
+        .additional-samples {
+            background: var(--background-light);
+        }
+
+        .additional-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--white);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px 0;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .skill-level {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .expert { background: var(--success-color); }
+        .advanced { background: var(--secondary-color); }
+        .intermediate { background: var(--accent-color); }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        .download-cv {
+            margin-top: 30px;
+        }
+
+        .download-cv .btn {
+            background: var(--white);
+            color: var(--primary-color);
+            border: 2px solid var(--white);
+        }
+
+        .download-cv .btn:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .container { padding: 0 15px; }
+            .section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Sameer Panday</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#samples">Work Samples</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Sameer Panday</h1>
+                <div class="subtitle">Corporate English Training Specialist</div>
+                <div class="description">
+                    Transforming workplace communication through innovative English training solutions. 
+                    Combining technical expertise with educational excellence to deliver measurable results 
+                    for corporate professionals across diverse industries.
+                </div>
+                <div class="cta-buttons">
+                    <a href="#samples" class="btn">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Professional Skills</h2>
+                <p class="section-subtitle">Comprehensive expertise across training, technology, and communication</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>🎯 Corporate English Training</h3>
+                    <div class="skill-item">
+                        <span class="skill-name">Needs Assessment</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Curriculum Development</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Business Communication</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Adult Learning Methods</span>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Progress Evaluation</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🌐 Language & Communication</h3>
+                    <div class="skill-item">
+                        <span class="skill-name">English (Native Level)</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Zulu</span>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Afrikaans</span>
+                        <span class="skill-level intermediate">Intermediate</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Cross-Cultural Training</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Accent Neutralization</span>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>💻 Technology & Online Training</h3>
+                    <div class="skill-item">
+                        <span class="skill-name">Virtual Classrooms</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">LMS Platforms</span>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Technical Documentation</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Quality Assurance</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Process Optimization</span>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>👥 Leadership & Management</h3>
+                    <div class="skill-item">
+                        <span class="skill-name">Team Supervision</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Project Management</span>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Performance Coaching</span>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Stakeholder Communication</span>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Conflict Resolution</span>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Let's Transform Your Team's Communication</h3>
+                    <p>Ready to elevate your organization's English proficiency? I'm here to design and deliver training solutions that drive measurable results.</p>
+                    
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>sahpanday@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span>(+27) 66 331 1523</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Durban, KwaZulu-Natal, South Africa</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🌍</span>
+                        <span>Available for On-site & Remote Training</span>
+                    </div>
+                    
+                    <div class="download-cv">
+                        <a href="#" class="btn">Download Full CV</a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Start Your Training Journey</h3>
+                    <form style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px;">
+                        <div style="margin-bottom: 20px;">
+                            <input type="text" placeholder="Your Name" style="width: 100%; padding: 12px; border: none; border-radius: 8px; margin-bottom: 15px;">
+                            <input type="email" placeholder="Email Address" style="width: 100%; padding: 12px; border: none; border-radius: 8px; margin-bottom: 15px;">
+                            <input type="text" placeholder="Company" style="width: 100%; padding: 12px; border: none; border-radius: 8px; margin-bottom: 15px;">
+                            <textarea placeholder="Tell me about your training needs..." style="width: 100%; padding: 12px; border: none; border-radius: 8px; height: 120px; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; background: var(--white); color: var(--primary-color);">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals for Work Samples -->
+    <div id="needsAnalysis" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Needs Analysis Framework</h3>
+            <div class="modal-section">
+                <h4>Personal Information Collection</h4>
+                <p>Comprehensive form capturing trainee demographics, role responsibilities, and current English usage patterns across different workplace contexts (emails, meetings, presentations, etc.).</p>
+            </div>
+            <div class="modal-section">
+                <h4>Skills Self-Assessment Matrix</h4>
+                <p>Structured 1-5 rating system for core language skills (listening, speaking, reading, writing) providing baseline proficiency measurements for program customization.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Goal Setting & Challenge Identification</h4>
+                <p>Open-ended sections allowing trainees to articulate specific learning objectives and identify problematic workplace scenarios, ensuring training relevance and focus.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Learning Style Preferences</h4>
+                <p>Multiple choice options for preferred training methodologies (role-plays, discussions, presentations, etc.) enabling personalized learning approach selection.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="coursePlan" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Course Planning Template</h3>
+            <div class="modal-section">
+                <h4>Program Overview & Logistics</h4>
+                <p>Comprehensive framework capturing client details, trainer information, course duration, and session structure for organized program delivery.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Learning Objectives Framework</h4>
+                <p>Structured approach to defining measurable learning outcomes and key skills development targets aligned with corporate communication needs.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Session Planning Matrix</h4>
+                <p>Detailed grid organizing each session with topics, skills focus, assessment methods, and notes for systematic curriculum progression and quality control.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Resource & Logistics Planning</h4>
+                <p>Dedicated section for material requirements, special accommodations, and logistical considerations ensuring smooth program implementation.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="assessment" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Formative Assessment Report</h3>
+            <div class="modal-section">
+                <h4>Attendance & Participation Tracking</h4>
+                <p>Systematic evaluation of trainee engagement levels using standardized ratings (Excellent, Good, Fair, Needs Improvement) with supporting documentation.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Skills Progression Analysis</h4>
+                <p>Detailed commentary framework for each core skill area with specific examples of improvement, challenges, and targeted development recommendations.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Workplace Performance Metrics</h4>
+                <p>Applied skills assessment covering real workplace scenarios (meetings, emails, presentations, client calls) with observed improvement documentation.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Actionable Development Plan</h4>
+                <p>Structured recommendations section providing specific next steps, continued learning suggestions, and self-study resources for ongoing improvement.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="technicalLesson" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Technical Communication Lesson Plan</h3>
+            <div class="modal-section">
+                <h4>Lesson Structure & Objectives</h4>
+                <p><strong>Level:</strong> Upper Intermediate – Advanced (B2–C1)<br>
+                <strong>Duration:</strong> 60 minutes<br>
+                <strong>Goal:</strong> Master clear technical explanations for non-expert audiences</p>
+            </div>
+            <div class="modal-section">
+                <h4>Engagement & Assessment Strategy</h4>
+                <p>Interactive warm-up discussion exploring personal experiences with technical communication challenges, followed by strategy presentation covering jargon avoidance, analogy development, and comprehension checking techniques.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Practical Application Activities</h4>
+                <p>Two-tier practice approach: individual jargon simplification exercises followed by paired role-play scenarios where trainees explain technical processes to non-expert partners, building confidence through repetition.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Real-World Application</h4>
+                <p>Culminating role-play simulation of client technical support calls with feedback focusing on clarity, analogy effectiveness, and audience engagement, plus homework assignment for continued skill development.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="meetingLesson" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Meeting Leadership Lesson Plan</h3>
+            <div class="modal-section">
+                <h4>Lesson Framework</h4>
+                <p><strong>Level:</strong> Intermediate – Advanced (B2–C1)<br>
+                <strong>Duration:</strong> 60 minutes<br>
+                <strong>Focus:</strong> Professional meeting management and facilitation skills</p>
+            </div>
+            <div class="modal-section">
+                <h4>Language Acquisition Strategy</h4>
+                <p>Comprehensive phrase introduction covering meeting stages (opening, guiding, closing) with analysis of effective versus ineffective meeting language patterns through real-world examples.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Skills Development Activities</h4>
+                <p>Progressive skill-building through phrase-function matching exercises and structured role-play practice focusing on polite interruption techniques and clarification strategies.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Leadership Application</h4>
+                <p>Group simulation with rotating chairperson roles, emphasizing decision summarization and meeting structure, followed by targeted feedback on professional communication and practical homework assignment.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="emailLesson" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Professional Email Writing Lesson Plan</h3>
+            <div class="modal-section">
+                <h4>Lesson Parameters</h4>
+                <p><strong>Level:</strong> Intermediate – Upper Intermediate (B1–C1)<br>
+                <strong>Duration:</strong> 60 minutes<br>
+                <strong>Objective:</strong> Master professional email structure, tone, and effectiveness</p>
+            </div>
+            <div class="modal-section">
+                <h4>Structural Analysis Method</h4>
+                <p>Systematic breakdown of professional email components (subject lines, greetings, body structure, closings) with formal versus semi-formal tone differentiation through comparative analysis exercises.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Error Correction & Production</h4>
+                <p>Two-phase practice approach: collaborative error identification and correction in sample emails, followed by individual writing tasks with peer review integration for immediate feedback and improvement.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Professional Application</h4>
+                <p>Client scenario role-play focusing on tone appropriateness and structural clarity, concluding with homework assignment requiring follow-up email composition with emphasis on key takeaway implementation.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="culturalGuide" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Cross-Cultural Communication Guide</h3>
+            <div class="modal-section">
+                <h4>Cultural Context Framework</h4>
+                <p>Comprehensive guide addressing South African workplace communication dynamics, leveraging expertise in English, Zulu, and Afrikaans to bridge cultural and linguistic gaps in corporate environments.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Communication Style Analysis</h4>
+                <p>Detailed examination of direct versus indirect communication preferences, hierarchy respect protocols, and relationship-building approaches across different cultural backgrounds in professional settings.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Practical Application Strategies</h4>
+                <p>Actionable techniques for managing multilingual teams, facilitating inclusive meetings, and adapting communication styles to diverse audiences while maintaining professional effectiveness.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Conflict Resolution & Sensitivity</h4>
+                <p>Evidence-based approaches for addressing cultural miscommunications, managing diverse perspectives, and creating inclusive learning environments that respect cultural differences while achieving business objectives.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="metrics" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Learning Outcome Metrics Framework</h3>
+            <div class="modal-section">
+                <h4>Quantifiable Success Indicators</h4>
+                <p>Systematic measurement framework tracking pre/post training proficiency improvements, workplace performance metrics, and behavioral change indicators using standardized assessment tools.</p>
+            </div>
+            <div class="modal-section">
+                <h4>ROI Measurement System</h4>
+                <p>Comprehensive methodology for calculating training return on investment through productivity improvements, communication efficiency gains, and reduced error rates in English-dependent tasks.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Progress Tracking Technology</h4>
+                <p>Digital dashboard approach utilizing learning management systems to monitor individual and group progress, generate automated reports, and provide real-time performance analytics for stakeholders.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Continuous Improvement Protocol</h4>
+                <p>Feedback integration system using trainee evaluations, supervisor assessments, and performance data to refine training methodologies and ensure ongoing program effectiveness optimization.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="vocabulary" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Industry-Specific Vocabulary Training</h3>
+            <div class="modal-section">
+                <h4>IT & Technology Terminology</h4>
+                <p>Specialized vocabulary modules covering technical documentation, system troubleshooting communication, user training language, and client explanation techniques based on extensive IT background experience.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Logistics & Supply Chain Language</h4>
+                <p>Industry-specific terminology for inventory management, quality control procedures, shipping documentation, and international trade communication developed through practical logistics sector experience.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Construction & Project Management</h4>
+                <p>Professional vocabulary for project coordination, safety communication, supplier negotiations, and team leadership based on supervisory experience in construction environments with diverse multilingual teams.</p>
+            </div>
+            <div class="modal-section">
+                <h4>Cross-Industry Applications</h4>
+                <p>Transferable communication skills focusing on technical explanation abilities, quality assurance language, training delivery terminology, and professional development vocabulary applicable across multiple sectors.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Modal functionality
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal functionality
+        document.querySelectorAll('.close').forEach(closeBtn => {
+            closeBtn.addEventListener('click', function() {
+                this.closest('.modal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(44, 62, 80, 0.98)';
+            } else {
+                nav.style.background = 'rgba(44, 62, 80, 0.95)';
+            }
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you within 24 hours.');
+            this.reset();
+        });
+
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.7,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all stat items
+        document.querySelectorAll('.stat-item').forEach(stat => {
+            observer.observe(stat);
+        });
+
+        // Add loading animation to service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html> About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Bridging technical expertise with educational excellence</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>As a Corporate English Training Specialist with a unique background in Information Technology, I bring analytical precision and structured methodology to language education. My TEFL certification combined with extensive technical experience enables me to create highly effective, goal-oriented training programs.</p>
+                    
+                    <p>I specialize in helping corporate professionals overcome communication barriers, build confidence, and achieve measurable improvements in their English proficiency. My multilingual abilities (English, Zulu, Afrikaans) provide valuable cross-cultural insights that enhance the learning experience.</p>
+                    
+                    <p>My approach emphasizes practical application, using real workplace scenarios and systematic assessment methods to ensure tangible results for every trainee.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">150+</span>
+                        <div class="stat-label">Hours TEFL Certified</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5+</span>
+                        <div class="stat-label">Years Teaching Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <div class="stat-label">Languages Spoken</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">13</span>
+                        <div class="stat-label">Academic Distinctions</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Training Services</h2>
+                <p class="section-subtitle">Comprehensive English training solutions for corporate success</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3 class="service-title">Needs Assessment</h3>
+                    <p class="service-description">Comprehensive analysis of individual and organizational English training requirements using structured evaluation tools.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📧</div>
+                    <h3 class="service-title">Business Communication</h3>
+                    <p class="service-description">Email writing, meeting management, presentation skills, and professional correspondence for workplace success.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🗣️</div>
+                    <h3 class="service-title">Speaking & Presentation</h3>
+                    <p class="service-description">Confidence building for meetings, client calls, technical explanations, and public speaking in professional settings.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3 class="service-title">Progress Tracking</h3>
+                    <p class="service-description">Systematic monitoring and evaluation using formative assessments to ensure measurable learning outcomes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3 class="service-title">Online Training</h3>
+                    <p class="service-description">Professional virtual classroom delivery with high-quality audio/video and interactive learning platforms.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3 class="service-title">Technical English</h3>
+                    <p class="service-description">Specialized training for explaining complex technical concepts clearly to non-technical audiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Samples Section -->
+    <section id="samples" class="section work-samples">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Professional Work Samples</h2>
+                <p class="section-subtitle">Proven methodologies and comprehensive training materials</p>
+            </div>
+            <div class="samples-grid">
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <h3 class="sample-title">Needs Analysis Framework</h3>
+                        <span class="sample-type">Assessment Tool</span>
+                    </div>
+                    <div class="sample-content">
+                        <p class="sample-description">Comprehensive needs analysis form designed to assess English proficiency levels, workplace communication requirements, and learning preferences for corporate trainees.</p>
+                        <ul class="sample-features">
+                            <li>Skills self-assessment matrix</li>
+                            <li>Workplace application analysis</li>
+                            <li>Learning style preferences</li>
+                            <li>Goal setting framework</li>
+                            <li>Challenge identification system</li>
+                        </ul>
+                        <button class="view-sample-btn" onclick="showModal('needsAnalysis')">View Sample</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <h3 class="sample-title">Course Planning Template</h3>
+                        <span class="sample-type">Curriculum Design</span>
+                    </div>
+                    <div class="sample-content">
+                        <p class="sample-description">Structured course planning template for organizing training objectives, session outlines, and assessment strategies for corporate English programs.</p>
+                        <ul class="sample-features">
+                            <li>Learning objectives framework</li>
+                            <li>Session planning structure</li>
+                            <li>Skills focus mapping</li>
+                            <li>Assessment integration</li>
+                            <li>Resource planning guide</li>
+                        </ul>
+                        <button class="view-sample-btn" onclick="showModal('coursePlan')">View Sample</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <h3 class="sample-title">Progress Assessment Report</h3>
+                        <span class="sample-type">Evaluation Tool</span>
+                    </div>
+                    <div class="sample-content">
+                        <p class="sample-description">Comprehensive formative assessment template for tracking trainee progress, identifying strengths, and providing targeted improvement recommendations.</p>
+                        <ul class="sample-features">
+                            <li>Skills progression tracking</li>
+                            <li>Workplace performance metrics</li>
+                            <li>Strength identification</li>
+                            <li>Development area analysis</li>
+                            <li>Actionable recommendations</li>
+                        </ul>
+                        <button class="view-sample-btn" onclick="showModal('assessment')">View Sample</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 60px;">
+                <h2 class="section-title">Sample Lesson Plans</h2>
+                <p class="section-subtitle">Practical, workplace-focused learning experiences</p>
+            </div>
+            <div class="samples-grid">
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <h3 class="sample-title">Technical Communication</h3>
+                        <span class="sample-type">Lesson Plan</span>
+                    </div>
+                    <div class="sample-content">
+                        <p class="sample-description">Structured lesson plan for teaching professionals how to explain complex technical concepts clearly to non-technical audiences using analogies and simplified language.</p>
+                        <ul class="sample-features">
+                            <li>Jargon simplification techniques</li>
+                            <li>Analogy development strategies</li>
+                            <li>Interactive role-play activities</li>
+                            <li>Client communication scenarios</li>
+                            <li>Practical homework assignments</li>
+                        </ul>
+                        <button class="view-sample-btn" onclick="showModal('technicalLesson')">View Sample</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <h3 class="sample-title">Meeting Leadership</h3>
+                        <span class="sample-type">Lesson Plan</span>
+                    </div>
+                    <div class="sample-content">
+                        <p class="sample-description">Comprehensive lesson plan focused on developing effective meeting management skills, including facilitation, interruption handling, and decision summarization.</p>
+                        <ul class="sample-features">
+                            <li>Meeting phrase mastery</li>
+                            <li>Polite interruption techniques</li>
+                            <li>Clarification strategies</li>
+                            <li>Group role-play scenarios</li>
+                            <li>Agenda preparation practice</li>
+                        </ul>
+                        <button class="view-sample-btn" onclick="showModal('meetingLesson')">View Sample</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <h3 class="sample-title">Professional Email Writing</h3>
+                        <span class="sample-type">Lesson Plan</span>
+                    </div>
+                    <div class="sample-content">
+                        <p class="sample-description">Detailed lesson plan for mastering professional email communication, including structure, tone, and clarity for various business scenarios.</p>
+                        <ul class="sample-features">
+                            <li>Email structure framework</li>
+                            <li>Formal vs. informal tone</li>
+                            <li>Error correction exercises</li>
+                            <li>Peer feedback integration</li>
+                            <li>Real-world application tasks</li>
+                        </ul>
+                        <button class="view-sample-btn" onclick="showModal('emailLesson')">View Sample</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Professional Samples -->
+    <section class="section additional-samples">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Additional Professional Resources</h2>
+                <p class="section-subtitle">Comprehensive tools for effective corporate training delivery</p>
+            </div>
+            <div class="additional-grid">
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <h3 class="sample-title">Cross-Cultural Communication Guide</h3>
+                        <span class="sample-type">Training Resource</span>
+                    </div>
+                    <div class="sample-content">
+                        <p class="sample-description">Comprehensive guide leveraging multilingual expertise to address cross-cultural communication challenges in corporate environments.</p>
+                        <button class="view-sample-btn" onclick="showModal('culturalGuide')">View Sample</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <h3 class="sample-title">Learning Outcome Metrics</h3>
+                        <span class="sample-type">Evaluation Framework</span>
+                    </div>
+                    <div class="sample-content">
+                        <p class="sample-description">Systematic framework for measuring and reporting training effectiveness with quantifiable success indicators.</p>
+                        <button class="view-sample-btn" onclick="showModal('metrics')">View Sample</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <h3 class="sample-title">Industry-Specific Vocabulary</h3>
+                        <span class="sample-type">Curriculum Module</span>
+                    </div>
+                    <div class="sample-content">
+                        <p class="sample-description">Specialized vocabulary training modules tailored for IT, logistics, construction, and other industry sectors.</p>
+                        <button class="view-sample-btn" onclick="showModal('vocabulary')">View Sample</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
